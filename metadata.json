@@ -1,0 +1,6 @@
+{
+  "name": "GharKhata",
+  "description": "Smart Family Money Manager to track income, expenses, budgets, loans, bills, savings goals, accounts, and bilingual Hindi/English reports in Indian Rupees (₹).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

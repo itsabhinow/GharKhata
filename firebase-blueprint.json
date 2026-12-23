@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Household owner preferences and settings document",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "overallMonthlyBudget": { "type": "number" },
+        "currency": { "type": "string" },
+        "sampleDataSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "language", "themeMode", "overallMonthlyBudget", "currency", "sampleDataSeeded", "createdAt", "updatedAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Bank, Cash, or UPI account tracked by the family",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["CASH", "BANK", "UPI", "WALLET"] },
+        "openingBalance": { "type": "number" },
+        "bankName": { "type": "string" },
+        "accountLast4": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "iconName": { "type": "string" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "accountType", "openingBalance", "colorHex", "iconName", "sampleRecord", "createdAt", "updatedAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Member of the household ledger",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "relationship": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MEMBER"] },
+        "monthlyIncome": { "type": "number" },
+        "avatarColorHex": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "relationship", "role", "monthlyIncome", "avatarColorHex", "sampleRecord", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Income or expense category with optional subcategories and monthly budget",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "type": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+        "iconName": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "monthlyBudget": { "type": "number" },
+        "subcategories": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "defaultCategory": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nameEn", "nameHi", "type", "iconName", "colorHex", "monthlyBudget", "subcategories", "favorite", "defaultCategory", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income, expense, or internal account transfer record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["INCOME", "EXPENSE", "TRANSFER"] },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "accountId": { "type": "string" },
+        "accountName": { "type": "string" },
+        "toAccountId": { "type": "string" },
+        "toAccountName": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CASH", "BANK_TRANSFER", "DEBIT_CARD", "CREDIT_CARD", "CHEQUE"] },
+        "txDateMillis": { "type": "integer" },
+        "partyName": { "type": "string" },
+        "description": { "type": "string" },
+        "notes": { "type": "string" },
+        "receiptUri": { "type": "string" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "type", "categoryId", "categoryName", "accountId", "accountName", "memberId", "memberName", "paymentMethod", "txDateMillis", "sampleRecord", "createdAt", "updatedAt"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Borrowed loan or money lent record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "direction": { "type": "string", "enum": ["BORROWED", "LENT"] },
+        "principalAmount": { "type": "number" },
+        "interestRate": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "emiAmount": { "type": "number" },
+        "loanDateMillis": { "type": "integer" },
+        "dueDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAID_OFF"] },
+        "notes": { "type": "string" },
+        "paymentHistory": { "type": "array" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "partyName", "direction", "principalAmount", "interestRate", "paidAmount", "emiAmount", "loanDateMillis", "dueDateMillis", "status", "paymentHistory", "sampleRecord", "createdAt", "updatedAt"]
+    },
+    "RecurringBill": {
+      "title": "RecurringBill",
+      "description": "Recurring salary, rent, utility bill, EMI, or subscription",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "categoryName": { "type": "string" },
+        "accountId": { "type": "string" },
+        "accountName": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"] },
+        "dueDayOfMonth": { "type": "integer" },
+        "nextDueMillis": { "type": "integer" },
+        "billType": { "type": "string", "enum": ["BILL", "INCOME", "EMI", "SUBSCRIPTION"] },
+        "paidCurrentCycle": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "categoryName", "accountId", "accountName", "frequency", "dueDayOfMonth", "nextDueMillis", "billType", "paidCurrentCycle", "reminderEnabled", "sampleRecord", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Family financial goal such as car, house, education, or emergency fund",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "targetDateMillis": { "type": "integer" },
+        "category": { "type": "string", "enum": ["CAR", "HOUSE", "EDUCATION", "EMERGENCY", "MARRIAGE", "VACATION", "GENERAL"] },
+        "notes": { "type": "string" },
+        "sampleRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetAmount", "savedAmount", "targetDateMillis", "category", "sampleRecord", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner profile and household settings"
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "Family bank, cash, and UPI accounts"
+    },
+    "/users/{userId}/familyMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family members managed under the household"
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Default and custom income/expense categories"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Income, expense, and internal transfer transactions"
+    },
+    "/users/{userId}/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/Loan" },
+      "description": "Loans borrowed and money lent"
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/RecurringBill" },
+      "description": "Recurring transactions, bills, and reminders"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Family savings and financial goals"
+    }
+  }
+}
